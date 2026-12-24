@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rust Hub</title><style>body{margin:0;background:#18191b;padding:16px}#rh-app{max-width:1400px;margin:auto}</style></head><body><div id="rh-app">
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rust Hub — тренировки мыши и калькулятор рейда</title><meta name="description" content="Rust Hub — браузерные тренировки реакции и трекинга, быстрые клики и калькулятор стоимости рейда в Rust."><link rel="canonical" href="https://sashabox36-a11y.github.io/rusthub/"><style>body{margin:0;background:#18191b;padding:16px}#rh-app{max-width:1400px;margin:auto}</style></head><body>
+<div id="rh-app">
 <style>
 #rh-app{--bg:#18191b;--panel:#242629;--line:#393c40;--text:#eeeef0;--muted:#a7a9ad;--soft:#32353a;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,Segoe UI,sans-serif;border:1px solid var(--line);border-radius:18px;overflow:hidden;color-scheme:dark}
 #rh-app *{box-sizing:border-box}
@@ -63,8 +64,10 @@
 #rh-app .rh-cross-settings{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 0}
 #rh-app .rh-cross-settings input[type=range]{width:75px}
 #rh-app .rh-cross-settings[hidden]{display:none}
+#rh-app .rh-walk-mode #rh-cross-settings,#rh-app .rh-walk-mode label:has(#rh-rod),#rh-app .rh-walk-mode label:has(#rh-blur),#rh-app .rh-walk-mode label:has(#rh-target-color),#rh-app .rh-walk-mode label:has(#rh-speed){display:none}
 @media(prefers-reduced-motion:reduce){#rh-app .rh-panel:not([hidden]){animation:none}}
 #rh-app .rh-arena.rh-running,#rh-app .rh-arena.rh-running canvas{cursor:none}
+#rh-app .rh-arena.rh-running.rh-free-cursor{cursor:default}
 #rh-app .rh-arena.rh-running::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 38% 40%,#d5d8dcdb 0%,#b8bdc780 40%,#b8bdc700 80%);animation:rh-fog .75s ease-out both}
 @keyframes rh-fog{0%{opacity:1;transform:scale(1.08);filter:blur(7px)}100%{opacity:0;transform:scale(1);filter:blur(0)}}
 @media(prefers-reduced-motion:reduce){#rh-app .rh-arena.rh-running::after{animation:none;opacity:0}}
@@ -108,6 +111,8 @@
 <button data-page="reaction" data-t="reaction">Reaction training</button>
 <button data-page="flick" data-t="flick">Быстрые клики</button>
 <button data-page="tracking" data-t="tracking">Tracking training</button>
+<button data-page="occlusion" data-t="occlusion">Трекинг с перегородками</button>
+<button data-page="profiles" data-t="profiles">Профиль Steam</button>
 </nav>
 <main class="rh-main">
 <section class="rh-panel" id="rh-home">
@@ -116,8 +121,15 @@
 <div class="rh-card"><h3 data-t="reaction">Reaction training</h3><p data-t="reactionDesc">Нажимай на появляющиеся сферы и измеряй время реакции.</p><div class="rh-row"><button class="rh-action" data-go="reaction" data-t="open">Открыть</button></div></div>
 <div class="rh-card"><h3 data-t="tracking">Tracking training</h3><p data-t="trackDesc">Веди курсор за движущимися овальными целями.</p><div class="rh-row"><button class="rh-action" data-go="tracking" data-t="open">Открыть</button></div></div>
 <div class="rh-card"><h3 data-t="flick">Быстрые клики</h3><p data-t="flickDesc">Набери больше попаданий по появляющимся шарикам за минуту.</p><div class="rh-row"><button class="rh-action" data-go="flick" data-t="open">Открыть</button></div></div>
+<div class="rh-card"><h3 data-t="occlusion">Трекинг с перегородками</h3><p data-t="occlusionDesc">Удерживай ЛКМ и веди за шариками, которые появляются из-за перегородок.</p><div class="rh-row"><button class="rh-action" data-go="occlusion" data-t="open">Открыть</button></div></div>
 <div class="rh-card"><h3 data-t="cost">Raid cost</h3><p data-t="costDesc">Справочные цены построек и суммарная стоимость рейда.</p><div class="rh-row"><button class="rh-action" data-go="cost" data-t="open">Открыть</button></div></div>
 </div></section>
+<section class="rh-panel" id="rh-profiles" hidden>
+<h1 data-t="profiles">Профиль Steam</h1><p data-t="profilesDesc">Открой публичный профиль по SteamID64.</p>
+<form id="rh-profile-form" class="rh-row"><label class="rh-field">SteamID64 <input id="rh-steamid" type="text" inputmode="numeric" maxlength="17" placeholder="7656119…" required style="width:190px;background:#303236;color:inherit;border:1px solid #484b50;border-radius:9px;padding:8px"></label><button class="rh-action rh-primary" type="submit" data-t="profileOpen">Открыть в Steam ↗</button></form>
+<p class="rh-small" id="rh-profile-status" role="status"></p><p class="rh-small" data-t="profileNote">Часы и статистика зависят от настроек видимости профиля.</p>
+<a href="https://www.battlemetrics.com/servers/rust" target="_blank" rel="noopener" style="color:inherit">BattleMetrics ↗</a>
+</section>
 <section class="rh-panel" id="rh-cost" hidden>
 <h1 data-t="cost">Raid cost</h1><p class="rh-small" data-t="costNote">Ориентировочные значения для стандартной игры.</p>
 <div class="rh-row"><select id="rh-category" aria-label="Категория"><option value="all" data-t="all">Все постройки</option><option value="doors" data-t="doors">Двери</option><option value="walls" data-t="walls">Стены</option><option value="blocks" data-t="blocks">Блоки</option></select></div>
@@ -143,6 +155,8 @@
 <label class="rh-field">Color <input id="rh-cross-color" type="color" value="#f5f5f5"></label>
 </div>
 <div class="rh-row"><label class="rh-field"><span data-t="targetColor">Цвет целей</span><input id="rh-target-color" type="color" value="#989da4"></label></div>
+<div class="rh-row" id="rh-audio-settings"><label class="rh-field"><input type="checkbox" id="rh-audio-on"><span data-t="audioOn">Звук попадания</span></label><label class="rh-field"><span data-t="audioFile">Выбрать звук</span><input type="file" id="rh-audio-file" accept="audio/*" style="max-width:190px"></label><label class="rh-field"><span data-t="volume">Громкость</span><input type="range" id="rh-volume" min="0" max="100" value="45" style="width:75px"></label></div>
+<p class="rh-small" id="rh-audio-status" role="status"></p>
 <p class="rh-small" id="rh-help" data-t="help">WASD — движение, Esc — выход. В режиме реакции нажимай ЛКМ по сферам.</p>
 <p class="rh-small" id="rh-status" role="status"></p>
 </section>
@@ -153,6 +167,7 @@
 <a href="https://twitch.facepunch.com/" target="_blank" rel="noopener">Twitch Drops ↗</a>
 <a href="https://www.twitch.tv/drops/inventory" target="_blank" rel="noopener">Drops Inventory ↗</a>
 <a href="https://wiki.facepunch.com/rust/" target="_blank" rel="noopener">Rust Wiki ↗</a>
+<a href="https://www.battlemetrics.com/servers/rust" target="_blank" rel="noopener">BattleMetrics ↗</a>
 </aside>
 </div>
 <script>
@@ -168,11 +183,45 @@ words.ru.targetColor='Цвет целей';words.en.targetColor='Target color';w
 Object.assign(words.ru,{flick:'Быстрые клики',flickDesc:'Набери больше попаданий по появляющимся шарикам за минуту.'});
 Object.assign(words.en,{flick:'Rapid clicks',flickDesc:'Hit as many appearing spheres as you can in one minute.'});
 Object.assign(words.zh,{flick:'快速点击',flickDesc:'在一分钟内点击尽可能多的球体。'});
+Object.assign(words.ru,{occlusion:'Трекинг с перегородками',occlusionDesc:'Удерживай ЛКМ и веди за шариками, которые появляются из-за перегородок.'});
+Object.assign(words.en,{occlusion:'Occlusion tracking',occlusionDesc:'Hold the left mouse button and follow spheres as they emerge from behind panels.'});
+Object.assign(words.zh,{occlusion:'遮挡跟踪',occlusionDesc:'按住左键，跟随从挡板后出现的球体。'});
+Object.assign(words.ru,{occlusion:'Комната с перегородками',occlusionDesc:'Прогуляйся по комнате и наблюдай за движущимися фигурками.',occlusionHelp:'WASD — ходьба, мышь — обзор, Esc — выход.'});
+Object.assign(words.en,{occlusion:'Partition room',occlusionDesc:'Walk around the room and watch the moving figures.',occlusionHelp:'WASD to move, mouse to look, Esc to exit.'});
+Object.assign(words.zh,{occlusion:'隔板房间',occlusionDesc:'在房间内行走，观察移动的人形。',occlusionHelp:'WASD 移动，鼠标转动视角，Esc 退出。'});
+Object.assign(words.ru,{profiles:'Профиль Steam',profilesDesc:'Открой публичный профиль по SteamID64.',profileOpen:'Открыть в Steam ↗',profileNote:'Часы и статистика зависят от настроек видимости профиля.',invalidId:'Введи SteamID64 из 17 цифр, начинающийся с 7656119.'});
+Object.assign(words.en,{profiles:'Steam profile',profilesDesc:'Open a public profile using SteamID64.',profileOpen:'Open in Steam ↗',profileNote:'Hours and statistics depend on profile visibility settings.',invalidId:'Enter a 17-digit SteamID64 beginning with 7656119.'});
+Object.assign(words.zh,{profiles:'Steam 个人资料',profilesDesc:'使用 SteamID64 打开公开资料。',profileOpen:'在 Steam 中打开 ↗',profileNote:'游戏时长和统计取决于资料公开设置。',invalidId:'请输入以 7656119 开头的 17 位 SteamID64。'});
 Object.assign(words.ru,{all:'Все постройки',doors:'Двери',walls:'Стены',blocks:'Блоки',clear:'Очистить расчёт',fallbackStart:'Без захвата',lockDenied:'Браузер не разрешил захват мыши. В отдельной вкладке сайта захват может быть доступен.'});
 Object.assign(words.en,{all:'All pieces',doors:'Doors',walls:'Walls',blocks:'Blocks',clear:'Clear calculation',fallbackStart:'Continue without capture',lockDenied:'Mouse capture was blocked. It may work in a standalone browser tab.'});
 Object.assign(words.zh,{all:'全部建筑',doors:'门',walls:'墙',blocks:'建筑块',clear:'清空计算',fallbackStart:'不捕获鼠标',lockDenied:'浏览器阻止了鼠标捕获。独立标签页可能支持捕获。'});
+Object.assign(words.ru,{occlusion:'Цели за перегородками',occlusionDesc:'Трижды нажми на овальную цель, чтобы появилась следующая.',occlusionHelp:'WASD — ходьба, мышь — обзор, три нажатия по овалу — следующая цель. Esc — сброс.'});
+Object.assign(words.en,{occlusion:'Partition targets',occlusionDesc:'Click the oval three times to reveal the next target.',occlusionHelp:'WASD to move, mouse to look, click the oval three times for the next target. Esc resets.'});
+Object.assign(words.zh,{occlusion:'隔板目标',occlusionDesc:'点击椭圆三次即可出现下一个目标。',occlusionHelp:'WASD 移动，鼠标转动视角。点击椭圆三次切换目标。Esc 重置。'});
 let yaw=0,pitch=0,cam={x:0,z:0},targets=[],particles=[],keys=new Set(),pointer=null,previous=[],W=1,H=1,dpr=1;
+let ovalIndex=0,ovalHits=0,ovalTotal=0,ovalSince=0,ovalPulse=-Infinity;
+Object.assign(words.ru,{audioOn:'Звук попадания',audioFile:'Выбрать звук',volume:'Громкость',audioError:'Не удалось воспроизвести звук. Проверь формат файла.'});
+Object.assign(words.en,{audioOn:'Hit sound',audioFile:'Choose sound',volume:'Volume',audioError:'Could not play the sound. Check the file format.'});
+Object.assign(words.zh,{audioOn:'命中音效',audioFile:'选择音频',volume:'音量',audioError:'无法播放音频，请检查文件格式。'});
+Object.assign(words.ru,{occlusionDesc:'Удерживай ЛКМ на овале до трёх отметок.',occlusionHelp:'WASD — ходьба, мышь — обзор. Удерживай ЛКМ на овале. Esc — сброс.'});
+Object.assign(words.en,{occlusionDesc:'Hold the left button on the oval for three marks.',occlusionHelp:'WASD to move, mouse to look. Hold the left button on the oval. Esc resets.'});
+Object.assign(words.zh,{occlusionDesc:'按住左键，直到椭圆出现三次标记。',occlusionHelp:'WASD 移动，鼠标转动视角。按住左键跟随椭圆。Esc 重置。'});
 const canvas=$('canvas'),ctx=canvas.getContext('2d'),arena=$('arena');
+let hitAudio=null,hitAudioUrl=null,lastAudio=-Infinity;
+$('audio-file').onchange=()=>{
+ if(hitAudio){hitAudio.pause();hitAudio=null}
+ if(hitAudioUrl){URL.revokeObjectURL(hitAudioUrl);hitAudioUrl=null}
+ let file=$('audio-file').files[0];$('audio-on').checked=false;$('audio-status').textContent='';
+ if(!file)return;
+ hitAudioUrl=URL.createObjectURL(file);hitAudio=new Audio(hitAudioUrl);hitAudio.preload='auto';
+ hitAudio.onerror=()=>{$('audio-status').textContent=tr('audioError');$('audio-on').checked=false};
+ $('audio-on').checked=true;lastAudio=-Infinity;
+};
+function playHit(){
+ if(!$('audio-on').checked||!hitAudio)return;
+ let now=performance.now();if(now-lastAudio<100)return;lastAudio=now;
+ try{hitAudio.volume=Number($('volume').value)/100;hitAudio.currentTime=0;let p=hitAudio.play();if(p)p.catch(()=>{$('audio-status').textContent=tr('audioError')})}catch{}
+}
 const tr=k=>words[lang][k]||k;
 const catalog=[
  ['doors','Деревянная дверь','Wooden door','木门',400],
@@ -221,7 +270,7 @@ function renderCatalog(){
  });total()
 }
 function translate(){root.querySelectorAll('[data-t]').forEach(el=>el.textContent=tr(el.dataset.t));$('mode-title').textContent=tr(page);renderCatalog()}
-function stop(){running=false;pending=false;held=false;arena.classList.remove('rh-running');keys.clear();if(document.pointerLockElement===canvas)document.exitPointerLock();$('overlay').hidden=false;last=0;pointer=null}
+function stop(){running=false;pending=false;held=false;arena.classList.remove('rh-running');keys.clear();if(document.pointerLockElement===canvas)document.exitPointerLock();$('overlay').hidden=false;last=0;pointer=null;if(page==='occlusion'){ovalIndex=ovalHits=ovalTotal=ovalSince=0;elapsed=0;$('score').textContent='0';$('time').textContent='60.0 s'}}
 let navigationId=0;
 const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 async function go(p){
@@ -235,11 +284,13 @@ async function go(p){
   await delay(310);
   if(id!==navigationId)return
  }
- page=p;let training=['reaction','tracking','flick'].includes(p);
+ page=p;let training=['reaction','tracking','flick','occlusion'].includes(p);
+ $('train').classList.remove('rh-walk-mode');if(p==='occlusion')$('train').classList.add('rh-walk-mode');
  root.querySelectorAll('.rh-panel').forEach(e=>{e.hidden=true;e.classList.remove('rh-reveal')});
- $('home').hidden=p!=='home';$('cost').hidden=p!=='cost';$('train').hidden=!training;$('cross-settings').hidden=!training;
+ $('home').hidden=p!=='home';$('cost').hidden=p!=='cost';$('profiles').hidden=p!=='profiles';$('train').hidden=!training;$('cross-settings').hidden=!training;
  let panel=training?$('train'):$(p);void panel.offsetWidth;panel.classList.add('rh-reveal');
  root.querySelectorAll('[data-page]').forEach(e=>{if(e.dataset.page===p)e.setAttribute('aria-current','page');else e.removeAttribute('aria-current')});
+ $('help').dataset.t=p==='occlusion'?'occlusionHelp':'help';
  if(training){reset();resize();draw()}translate();
  if(!reduced){
   fog.classList.remove('rh-cover');fog.classList.add('rh-clear');
@@ -248,11 +299,17 @@ async function go(p){
 }
 root.querySelectorAll('[data-page],[data-go]').forEach(e=>e.onclick=()=>go(e.dataset.page||e.dataset.go));
 $('lang').onchange=()=>{lang=$('lang').value;translate()};
+$('profile-form').onsubmit=e=>{e.preventDefault();let id=$('steamid').value.trim();if(!/^7656119\d{10}$/.test(id)){$('profile-status').textContent=tr('invalidId');return}$('profile-status').textContent='';window.open('https://steamcommunity.com/profiles/'+id,'_blank','noopener,noreferrer')};
 $('category').onchange=renderCatalog;$('clear').onclick=()=>{quantities.fill(0);renderCatalog()};
 function resize(){let r=arena.getBoundingClientRect();if(!r.width||!r.height)return;W=r.width;H=r.height;dpr=Math.min(devicePixelRatio||1,1.5);canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}
 new ResizeObserver(()=>{resize();if(!running)draw()}).observe(arena);
 function spawn(){
  let x=(Math.random()-.5)*9,z=-5-Math.random()*7,y=1.1+Math.random()*1.5;
+ if(page==='occlusion'){
+  z=-6.1-Math.random()*2.5;
+  let gap=Math.random()<.5?-2.25:2.25;
+  x=gap*(-z/3);y=1.15+Math.random()*1.5;
+ }
  if(page==='reaction'||page==='flick'){
   let found=false;
   for(let attempt=0;attempt<50;attempt++){
@@ -272,9 +329,165 @@ function spawn(){
 }
 function movingX(b){let t=elapsed*b.rate*Number($('speed').value);return b.x+Math.sin(t+b.phase)*1.05+.24*Math.sin(t*1.73+b.phase)}
 function movingY(b){return b.y+.13*Math.sin(elapsed*b.rate*.8+b.phase)}
-function reset(){elapsed=on=hits=reactionSum=0;yaw=pitch=0;cam={x:0,z:0};targets=[];let n=page==='reaction'?1:page==='flick'?4:6;for(let i=0;i<n;i++)targets.push(spawn());particles=[];previous=[];shotAt=0;$('status').textContent='';$('time').textContent='60.0 s';$('score').textContent='0%';$('overlay').hidden=false}
+const panels=[[-6,-3],[-1.5,1.5],[3,6]], panelZ=-3;
+function visible(x,y,z){
+ if(page!=='occlusion')return true;
+ let t=(panelZ-cam.z)/(z-cam.z);
+ if(t<=0||t>=1)return true;
+ let px=cam.x+(x-cam.x)*t,py=1.55+(y-1.55)*t;
+ return py>4.2||py<0||!panels.some(([a,b])=>px>=a&&px<=b)
+}
+function drawPanels(){
+ for(let [a,b] of panels){
+  let poly=[[a,0,panelZ],[b,0,panelZ],[b,4.2,panelZ],[a,4.2,panelZ]].map(p=>view(...p));
+  let clipped=[],near=.23;
+  for(let i=0;i<poly.length;i++){
+   let u=poly[i],v=poly[(i+1)%poly.length],ui=u[2]>=near,vi=v[2]>=near;
+   if(ui)clipped.push(u);
+   if(ui!==vi){let t=(near-u[2])/(v[2]-u[2]);clipped.push(u.map((n,j)=>n+t*(v[j]-n)))}
+  }
+  if(clipped.length<3)continue;
+  let pts=clipped.map(screen);ctx.beginPath();ctx.moveTo(pts[0].x,pts[0].y);
+  pts.slice(1).forEach(p=>ctx.lineTo(p.x,p.y));ctx.closePath();
+  ctx.fillStyle='#414449';ctx.fill();ctx.strokeStyle='#292c30';ctx.lineWidth=1.5;ctx.stroke();
+  for(let x=a+.5;x<b;x+=.5)line([x,0,panelZ],[x,4.2,panelZ],'#373a3e');
+  for(let y=.5;y<4.2;y+=.5)line([a,y,panelZ],[b,y,panelZ],'#373a3e');
+ }
+}
+const boxes=panels.map(([a,b])=>({a,b,back:-3.65,front:-2.8,h:4.2}));
+function movePlayer(dx,dz){
+ let blocked=(x,z)=>boxes.some(b=>x>b.a-.22&&x<b.b+.22&&z>b.back-.22&&z<b.front+.22);
+ let nx=Math.max(-7.7,Math.min(7.7,cam.x+dx));
+ if(!blocked(nx,cam.z))cam.x=nx;
+ let nz=Math.max(-12.7,Math.min(4.7,cam.z+dz));
+ if(!blocked(cam.x,nz))cam.z=nz;
+}
+function polygon(vertices,color){
+ let poly=vertices.map(p=>view(...p)),clipped=[],near=.23;
+ for(let i=0;i<poly.length;i++){
+  let u=poly[i],v=poly[(i+1)%poly.length],ui=u[2]>=near,vi=v[2]>=near;
+  if(ui)clipped.push(u);
+  if(ui!==vi){let t=(near-u[2])/(v[2]-u[2]);clipped.push(u.map((n,j)=>n+t*(v[j]-n)))}
+ }
+ if(clipped.length<3)return;
+ let pts=clipped.map(screen);ctx.beginPath();ctx.moveTo(pts[0].x,pts[0].y);
+ pts.slice(1).forEach(p=>ctx.lineTo(p.x,p.y));ctx.closePath();ctx.fillStyle=color;ctx.fill();
+ ctx.strokeStyle='#33363a';ctx.lineWidth=1;ctx.stroke();
+}
+function boxFaces(b){
+ let {a,b:r,back:z0,front:z1,h}=b;
+ let faces=[
+  [[[a,0,z1],[r,0,z1],[r,h,z1],[a,h,z1]],'#46494d'],
+  [[[a,0,z0],[r,0,z0],[r,h,z0],[a,h,z0]],'#3b3e42'],
+  [[[a,0,z0],[a,0,z1],[a,h,z1],[a,h,z0]],'#383b40'],
+  [[[r,0,z0],[r,0,z1],[r,h,z1],[r,h,z0]],'#3d4044'],
+  [[[a,h,z0],[r,h,z0],[r,h,z1],[a,h,z1]],'#55585c']];
+ return faces.map(([v,c])=>({d:view(...v[0].map((_,i)=>v.reduce((s,p)=>s+p[i],0)/v.length))[2],paint:()=>polygon(v,c)}));
+}
+function figurePosition(index){
+ let age=elapsed%33-index*11,side=index%2?1:-1;
+ if(age<0||age>10.4)return null;
+ let t=age/10.4,x=side*(2.25+Math.sin(t*Math.PI*2)*.25);
+ let z=-8.5+Math.sin(t*Math.PI)*10;
+ let jump=index%3===0?Math.max(0,Math.sin(age*3)-.8)*.6:0;
+ let crouch=index%3===2&&Math.sin(age*2)>0;
+ return {x,z,y:jump,h:crouch?1.3:1.75,phase:age*5,dirX:side*Math.sin(t*Math.PI),dirZ:Math.cos(t*Math.PI),stride:Math.max(.12,Math.abs(Math.cos(t*Math.PI)))};
+}
+function figure(f){
+ let center=project(f.x,f.y+f.h/2,f.z);if(!center)return;
+ let scale=f.h/1.75,phase=f.phase,dirX=f.dirX,dirZ=f.dirZ;
+ let bob=Math.abs(Math.sin(phase*2))*.025*f.stride;
+ function joint(side,height,forward){return [f.x+side*dirZ+forward*dirX,f.y+(height+bob)*scale,f.z-side*dirX+forward*dirZ]}
+ let parts=[];
+ function segment(a,b,width,color){
+  let p=project(...a),q=project(...b);if(!p||!q)return;
+  parts.push({d:(p.d+q.d)/2,paint:()=>{ctx.strokeStyle=color;ctx.lineWidth=Math.max(1,width*(p.s+q.s)/2*scale);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}})
+ }
+ function ball(pos,rx,ry,color){let p=project(...pos);if(!p)return;
+  parts.push({d:p.d,paint:()=>{ctx.fillStyle=color;ctx.beginPath();ctx.ellipse(p.x,p.y,Math.max(1,rx*p.s*scale),Math.max(1,ry*p.s*scale),0,0,Math.PI*2);ctx.fill()}})
+ }
+ for(let side of [-1,1]){
+  let swing=Math.sin(phase+(side<0?0:Math.PI))*f.stride;
+  let lift=Math.max(0,Math.cos(phase+(side<0?0:Math.PI)))*.09*f.stride;
+  let hip=joint(side*.09,.78,0),knee=joint(side*.10,.42+lift*.6,swing*.15+.035),foot=joint(side*.11,.07+lift,swing*.25);
+  segment(hip,knee,.14,'#777c82');segment(knee,foot,.12,'#85898e');
+  segment(foot,joint(side*.11,.06+lift,swing*.25+.10),.11,'#73777c');
+  let shoulder=joint(side*.19,1.30,0),elbow=joint(side*.25,1.04,-swing*.12),hand=joint(side*.24,.84,-swing*.20+.035);
+  segment(shoulder,elbow,.12,'#85898e');segment(elbow,hand,.10,'#92969a');
+ }
+ segment(joint(0,.82,0),joint(0,1.29,0),.36,'#94989d');
+ ball(joint(0,1.52,0),.15,.19,'#a4a8ac');
+ parts.sort((a,b)=>b.d-a.d).forEach(p=>p.paint());ctx.lineCap='butt';
+}
+function drawWalkScene(){
+ room();let objects=boxes.flatMap(boxFaces);
+ let t=ovalTarget(),p=project(t.x,t.y,t.z);
+ if(p)objects.push({d:p.d,paint:()=>{
+  sphere(p,t.r,true);
+  let s=p.s,rx=t.r*s*.68,ry=t.r*s*1.55;
+  for(let i=0;i<3;i++){ctx.fillStyle=i<ovalHits?'#ffffff':'#53565a';ctx.beginPath();ctx.arc(p.x+(i-1)*Math.max(5,rx*.55),p.y-ry-Math.max(5,s*.07),Math.max(2,s*.025),0,Math.PI*2);ctx.fill()}
+ }});
+ objects.filter(o=>o.d>.1).sort((a,b)=>b.d-a.d).forEach(o=>o.paint());
+ for(let p of particles){
+  let px=p.x,py=p.y;
+  if(p.anchor){
+   let a=p.anchor.index===ovalIndex?ovalTarget():p.anchor.world,q=project(a.x,a.y,a.z);
+   if(!q)continue;
+   px+=q.x-p.anchor.sx;py+=q.y-p.anchor.sy;
+  }
+  ctx.save();ctx.translate(px,py);ctx.globalAlpha=Math.max(0,Math.min(1,p.life*4));ctx.fillStyle='#fff';
+  if(p.splat){
+   let grow=1+(1-p.life/p.maxLife)*.35;ctx.scale(grow,grow);ctx.beginPath();
+   let pts=p.splat.map(v=>[Math.cos(v.a)*v.r,Math.sin(v.a)*v.r]);
+   let end=pts[pts.length-1],first=pts[0];ctx.moveTo((end[0]+first[0])/2,(end[1]+first[1])/2);
+   pts.forEach((v,i)=>{let n=pts[(i+1)%pts.length];ctx.quadraticCurveTo(v[0],v[1],(v[0]+n[0])/2,(v[1]+n[1])/2)});ctx.closePath();ctx.fill();
+  }else{ctx.rotate(Math.atan2(p.vy,p.vx));ctx.beginPath();ctx.ellipse(0,0,p.r*1.7,p.r,0,0,Math.PI*2);ctx.fill()}
+  ctx.restore();
+ }
+  let c={x:W/2,y:H/2};
+ ctx.fillStyle='#f2f2f2';ctx.beginPath();ctx.arc(c.x,c.y,2,0,Math.PI*2);ctx.fill();
+}
+function ovalTarget(){
+ let age=elapsed-ovalSince,t=(age%10.4)/10.4,side=ovalIndex%2?1:-1;
+ return {x:side*(2.25+Math.sin(t*Math.PI*2)*.25),y:1.55+.15*Math.sin(t*Math.PI*2),z:-8.5+Math.sin(t*Math.PI)*10,r:.36};
+}
+function ovalVisible(t){
+ let origin=[cam.x,1.55,cam.z],delta=[t.x-cam.x,t.y-1.55,t.z-cam.z];
+ return !boxes.some(b=>{
+  let lo=[b.a,0,b.back],hi=[b.b,b.h,b.front],near=0,far=1;
+  for(let i=0;i<3;i++){
+   if(Math.abs(delta[i])<1e-8){if(origin[i]<lo[i]||origin[i]>hi[i])return false;continue}
+   let a=(lo[i]-origin[i])/delta[i],c=(hi[i]-origin[i])/delta[i];
+   near=Math.max(near,Math.min(a,c));far=Math.min(far,Math.max(a,c));if(near>far)return false;
+  }
+  return near<.999&&far>.001;
+ });
+}
+function touchOval(){
+ if(!held||elapsed-ovalPulse<.12)return;
+ let t=ovalTarget(),p=project(t.x,t.y,t.z),x=W/2,y=H/2;
+ if(!p||!ovalVisible(t)||Math.pow((x-p.x)/(t.r*p.s*.68),2)+Math.pow((y-p.y)/(t.r*p.s*1.55),2)>1)return;
+ ovalPulse=elapsed;ovalHits++;ovalSplash(t,p);
+ if(ovalHits>=3){ovalTotal++;ovalHits=0;ovalIndex++;ovalSince=elapsed}
+}
+function ovalSplash(target,projected){
+ playHit();
+ let side=Math.random()<.5?-1:1;
+ let x=projected.x+side*target.r*projected.s*.68*.65;
+ let y=projected.y+(Math.random()-.5)*target.r*projected.s*1.55*.7;
+ let anchor={index:ovalIndex,world:{x:target.x,y:target.y,z:target.z},sx:projected.x,sy:projected.y};
+ let lobes=Array.from({length:18},(_,i)=>({a:i*Math.PI*2/18,r:7+Math.random()*13}));
+ particles.push({x,y,vx:0,vy:0,life:.23,maxLife:.23,splat:lobes,liquid:true,anchor});
+ for(let i=0;i<22;i++){
+  let a=Math.random()*Math.PI*2,v=45+Math.random()*150,life=.26+Math.random()*.30;
+  particles.push({x:x+(Math.random()-.5)*9,y:y+(Math.random()-.5)*9,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:1+Math.random()*2.5,life,liquid:true,anchor});
+ }
+}
+function reset(){elapsed=on=hits=reactionSum=0;ovalIndex=ovalHits=ovalTotal=ovalSince=0;yaw=pitch=0;cam={x:0,z:0};targets=[];let n=page==='reaction'?1:page==='flick'?4:6;for(let i=0;i<n;i++)targets.push(spawn());particles=[];previous=[];shotAt=0;$('status').textContent='';$('time').textContent='60.0 s';$('score').textContent='0%';$('overlay').hidden=false}
 function activate(){
  pending=false;running=true;held=false;lastSplash=0;
+ ovalPulse=-Infinity;
+ arena.classList.remove('rh-free-cursor');if(!locked)arena.classList.add('rh-free-cursor');
  arena.classList.remove('rh-running');void arena.offsetWidth;arena.classList.add('rh-running');
  last=0;shotAt=performance.now();$('overlay').hidden=true;$('status').textContent='';
  $('lock-note').hidden=true;$('fallback').hidden=true;resize()
@@ -284,7 +497,7 @@ function denied(){
  $('lock-note').textContent=tr('lockDenied');$('lock-note').hidden=false;$('fallback').hidden=false
 }
 function begin(){
- if(!['reaction','tracking','flick'].includes(page)||running||pending)return;
+ if(!['reaction','tracking','flick','occlusion'].includes(page)||running||pending)return;
  if(elapsed>=60)reset();pending=true;
  try{if(!canvas.requestPointerLock){denied();return}
   let p=canvas.requestPointerLock();if(p&&p.catch)p.catch(denied);
@@ -299,11 +512,23 @@ document.addEventListener('pointerup',e=>{if(e.button===0)held=false});
 document.addEventListener('pointercancel',()=>held=false);
 document.addEventListener('mousemove',e=>{
  if(!running||(!locked&&e.target!==canvas))return;
+ let dx=e.movementX||0,dy=e.movementY||0;
+ if(!locked){
+  let r=canvas.getBoundingClientRect(),next={x:e.clientX-r.left,y:e.clientY-r.top};
+  dx=pointer?next.x-pointer.x:0;dy=pointer?next.y-pointer.y:0;pointer=next;
+ }
  let s=Math.max(.01,Math.min(5,Number($('sens').value)||.5))*.004;
- yaw+=(e.movementX||0)*s;pitch=Math.max(-1.25,Math.min(1.25,pitch-(e.movementY||0)*s));
+ yaw+=dx*s;pitch=Math.max(-1.25,Math.min(1.25,pitch-dy*s));
 });
-document.addEventListener('keydown',e=>{if(!running||['INPUT','SELECT'].includes(e.target.tagName))return;let k=e.key.toLowerCase();if('wasd'.includes(k)&&k.length===1){keys.add(k);e.preventDefault()}if(k==='escape')stop()});
-document.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
+canvas.addEventListener('mouseleave',()=>{pointer=null});
+const movementCodes={KeyW:'w',KeyA:'a',KeyS:'s',KeyD:'d'};
+document.addEventListener('keydown',e=>{
+ if(!running)return;
+ if(e.key==='Escape'){stop();return}
+ let k=movementCodes[e.code];
+ if(k){keys.add(k);e.preventDefault()}
+});
+document.addEventListener('keyup',e=>{let k=movementCodes[e.code];if(k)keys.delete(k)});
 window.addEventListener('blur',()=>{if(running)stop()});
 function view(x,y,z){
  x-=cam.x;z-=cam.z;y-=1.55;
@@ -356,15 +581,17 @@ function rod(){
  for(let i=0;i<22;i++){let k=-1+i/11,l=k+1/11,c=Math.round(65+105*Math.sqrt(Math.max(0,1-k*k)));ctx.beginPath();ctx.moveTo(...point(0,k));ctx.lineTo(...point(1,k));ctx.lineTo(...point(1,l));ctx.lineTo(...point(0,l));ctx.closePath();ctx.fillStyle='rgb('+c+','+(c+3)+','+(c+7)+')';ctx.fill()}
  let tip=point(1,0);ctx.save();ctx.translate(...tip);ctx.rotate(Math.atan2(dy,dx));ctx.beginPath();ctx.ellipse(0,0,W*.003,W*.008,0,0,Math.PI*2);ctx.fillStyle='#a1a5ab';ctx.fill();ctx.restore()
 }
-function splash(x,y){for(let i=0;i<14;i++){let a=Math.random()*Math.PI*2,v=30+Math.random()*95;particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:.32+Math.random()*.16,r:1.5+Math.random()*3})}}
+function splash(x,y){playHit();for(let i=0;i<14;i++){let a=Math.random()*Math.PI*2,v=30+Math.random()*95;particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:.32+Math.random()*.16,r:1.5+Math.random()*3})}}
 function draw(){
+ if(page==='occlusion'){drawWalkScene();return}
  ctx.clearRect(0,0,W,H);room();let projected=[];
- targets.forEach((b,i)=>{let x=page==='tracking'?movingX(b):b.x,y=page==='tracking'?movingY(b):b.y,p=project(x,y,b.z);if(p)projected.push({...p,r:b.r,i})});
+ targets.forEach((b,i)=>{let moving=page==='tracking'||page==='occlusion',x=moving?movingX(b):b.x,y=moving?movingY(b):b.y,p=project(x,y,b.z);if(p)projected.push({...p,r:b.r,i})});
  projected.sort((a,b)=>b.d-a.d);
  if($('blur').checked){for(let p of previous){ctx.globalAlpha=.10;sphere(p,p.r,page==='tracking')}ctx.globalAlpha=1}
  projected.forEach(p=>sphere(p,p.r,page==='tracking'));previous=projected;
+ if(page==='occlusion')drawPanels();
  for(let p of particles){ctx.globalAlpha=Math.max(0,Math.min(1,p.life*3));ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;
- if($('rod').checked)rod();
+ if($('rod').checked&&page!=='occlusion')rod();
  let x=W/2,y=H/2,size=Number($('cross-size').value),gap=Number($('cross-gap').value),style=$('cross-style').value;
  ctx.strokeStyle=$('cross-color').value;ctx.fillStyle=ctx.strokeStyle;ctx.lineWidth=1.6;ctx.shadowColor='#0009';ctx.shadowBlur=2;
  ctx.beginPath();
@@ -375,8 +602,12 @@ function draw(){
 }
 canvas.addEventListener('pointerdown',e=>{
  if(e.button!==0||!running)return;
+ if(page==='occlusion'){
+  held=true;touchOval();
+  return;
+ }
  let x=W/2,y=H/2;
- if(page==='tracking'){
+ if(page==='tracking'||page==='occlusion'){
   held=true;
   return;
  }
@@ -391,8 +622,16 @@ canvas.addEventListener('pointerdown',e=>{
 });
 function frame(t){
  if(running){let dt=last?Math.min(.05,(t-last)/1000):0;last=t;elapsed+=dt;
+ if(page==='occlusion'&&held)touchOval();
+ if(!locked&&pointer){
+  let edgeX=Math.min(36,W*.08),edgeY=Math.min(36,H*.08);
+  let axis=(v,max,edge)=>v<edge?-Math.min(1,(edge-v)/edge):v>max-edge?Math.min(1,(v-max+edge)/edge):0;
+  yaw+=axis(pointer.x,W,edgeX)*dt*1.6;
+  pitch=Math.max(-1.25,Math.min(1.25,pitch-axis(pointer.y,H,edgeY)*dt*1.6));
+ }
  let f=(keys.has('w')?1:0)-(keys.has('s')?1:0),r=(keys.has('d')?1:0)-(keys.has('a')?1:0),v=dt*2.5/Math.max(1,Math.hypot(f,r));
  if(page==='reaction'){cam.x=Math.max(-7.5,Math.min(7.5,cam.x+v*((keys.has('d')?1:0)-(keys.has('a')?1:0))));}
+ else if(page==='occlusion'){movePlayer(v*(f*Math.sin(yaw)+r*Math.cos(yaw)),v*(-f*Math.cos(yaw)+r*Math.sin(yaw)));}
  else{cam.x=Math.max(-7.5,Math.min(7.5,cam.x+v*(f*Math.sin(yaw)+r*Math.cos(yaw))));
  cam.z=Math.max(-12.5,Math.min(4.5,cam.z+v*(-f*Math.cos(yaw)+r*Math.sin(yaw))));}
  if(page==='reaction'||page==='flick'){
@@ -403,12 +642,12 @@ function frame(t){
   }
  }
  if(page==='tracking'&&held){let x=W/2,y=H/2;
- for(let b of targets){let p=project(movingX(b),movingY(b),b.z);if(p&&Math.pow((x-p.x)/(b.r*p.s*.68),2)+Math.pow((y-p.y)/(b.r*p.s*1.55),2)<=1){
+ for(let b of targets){let tx=movingX(b),ty=movingY(b),p=project(tx,ty,b.z),oval=page==='tracking';if(p&&visible(tx,ty,b.z)&&Math.pow((x-p.x)/(b.r*p.s*(oval?.68:1)),2)+Math.pow((y-p.y)/(b.r*p.s*(oval?1.55:1)),2)<=1){
   on+=dt;if(elapsed-lastSplash>.10){splash(p.x,p.y);lastSplash=elapsed}break
  }}}
- particles.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt});particles=particles.filter(p=>p.life>0);
+ particles.forEach(p=>{if(p.liquid&&!p.splat)p.vy+=160*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt});particles=particles.filter(p=>p.life>0);
  $('time').textContent=Math.max(0,60-elapsed).toFixed(1)+' s';
- $('score').textContent=page==='tracking'?tr('track')+' '+(100*on/elapsed).toFixed(1)+'%':tr('hits')+' '+hits+(hits&&page==='reaction'?' · '+Math.round(reactionSum/hits)+' ms':'');
+ $('score').textContent=page==='occlusion'?tr('hits')+' '+ovalTotal+' · '+ovalHits+'/3':page==='tracking'?tr('track')+' '+(100*on/elapsed).toFixed(1)+'%':tr('hits')+' '+hits+(hits&&page==='reaction'?' · '+Math.round(reactionSum/hits)+' ms':'');
  if(elapsed>=60){stop();$('status').textContent=$('score').textContent}
  draw()
  }
@@ -418,4 +657,5 @@ translate();reset();requestAnimationFrame(frame);
 })();
 </script>
 </div>
+
 </body></html>
