@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rust Hub</title><style>body{margin:0;background:#18191b;padding:16px}#rh-app{max-width:1400px;margin:auto}</style></head><body><div id="rh-app">
+<style>
+#rh-app{--bg:#18191b;--panel:#242629;--line:#393c40;--text:#eeeef0;--muted:#a7a9ad;--soft:#32353a;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,Segoe UI,sans-serif;border:1px solid var(--line);border-radius:18px;overflow:hidden;color-scheme:dark}
+#rh-app *{box-sizing:border-box}
+#rh-app button,#rh-app input,#rh-app select{font:inherit}
+#rh-app button,#rh-app select{cursor:pointer}
+#rh-app button:focus-visible,#rh-app a:focus-visible,#rh-app input:focus-visible{outline:2px solid #bfc4ca;outline-offset:3px}
+#rh-app .rh-top{display:flex;align-items:center;justify-content:space-between;padding:13px 18px;border-bottom:1px solid var(--line);gap:10px}
+#rh-app .rh-brand{font-size:19px;font-weight:750;letter-spacing:-.8px;display:flex;align-items:center;gap:9px}
+#rh-app .rh-mark{width:28px;height:28px;border-radius:8px;background:linear-gradient(145deg,#85888d,#42454a);display:grid;place-items:center;color:#fff;font-weight:800}
+#rh-app select,#rh-app input[type=number]{background:#303236;color:var(--text);border:1px solid #484b50;border-radius:9px;padding:7px 9px}
+#rh-app .rh-layout{display:grid;grid-template-columns:155px minmax(0,1fr) 180px;min-height:470px}
+#rh-app .rh-nav{padding:14px 9px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:5px}
+#rh-app .rh-nav button,#rh-app .rh-action{border:1px solid transparent;color:var(--muted);background:transparent;border-radius:10px;text-align:left;padding:10px;transition:background .18s,color .18s,transform .18s}
+#rh-app .rh-nav button:hover,#rh-app .rh-action:hover{background:var(--soft);color:var(--text)}
+#rh-app .rh-nav button[aria-current=page]{background:#383b40;color:#fff;border-color:#44474d}
+#rh-app .rh-nav button:active,#rh-app .rh-action:active{transform:scale(.97)}
+#rh-app .rh-main{padding:20px;min-width:0}
+#rh-app h1,#rh-app h2,#rh-app h3,#rh-app p{margin:0}
+#rh-app h1{font-size:clamp(25px,4vw,38px);letter-spacing:-1.8px;line-height:1.15}
+#rh-app h2{font-size:19px;letter-spacing:-.5px}
+#rh-app h3{font-size:15px}
+#rh-app p,#rh-app .rh-muted{color:var(--muted)}
+#rh-app .rh-hero{background:linear-gradient(125deg,#34373b,#25272a);border:1px solid #45484c;border-radius:16px;padding:22px;position:relative;overflow:hidden}
+#rh-app .rh-hero p{margin-top:8px;max-width:420px}
+#rh-app .rh-kicker{font-size:10px;font-weight:700;letter-spacing:1.6px;color:#babcc0;margin-bottom:9px}
+#rh-app .rh-cards{display:grid;gap:9px;margin-top:14px}
+#rh-app .rh-card{border:1px solid var(--line);border-radius:13px;background:var(--panel);padding:13px}
+#rh-app .rh-card p{font-size:13px;margin-top:4px}
+#rh-app .rh-action{color:var(--text);background:#34373b;border:1px solid #484b50;text-align:center;padding:9px 14px}
+#rh-app .rh-primary{background:#d1d3d6;color:#202124;border-color:#d1d3d6;font-weight:650}
+#rh-app .rh-primary:hover{background:#e5e6e8;color:#171819}
+#rh-app .rh-links{padding:16px 11px;border-left:1px solid var(--line)}
+#rh-app .rh-links h2{font-size:14px;margin:0 0 10px}
+#rh-app .rh-links a{display:block;color:#d0d2d5;text-decoration:none;border:1px solid var(--line);border-radius:9px;padding:9px;margin-bottom:7px;font-size:12px;background:var(--panel);transition:background .2s}
+#rh-app .rh-links a:hover{background:var(--soft)}
+#rh-app .rh-panel[hidden]{display:none}
+#rh-app .rh-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:12px 0}
+#rh-app .rh-field{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}
+#rh-app input[type=range],#rh-app input[type=checkbox]{accent-color:#bfc3c9}
+#rh-app .rh-arena{position:relative;border-radius:13px;overflow:hidden;background:#e8e9eb;aspect-ratio:1.55;border:1px solid #777b80;min-height:230px}
+#rh-app canvas{display:block;width:100%;height:100%;touch-action:none}
+#rh-app .rh-hud{position:absolute;top:8px;left:8px;display:flex;gap:5px;pointer-events:none;flex-wrap:wrap}
+#rh-app .rh-hud span{background:#303236e8;color:#fff;border-radius:7px;padding:4px 8px;font-size:12px;font-variant-numeric:tabular-nums}
+#rh-app .rh-overlay{position:absolute;inset:0;display:grid;place-items:center;background:#d0d2d54d}
+#rh-app .rh-overlay[hidden]{display:none}
+#rh-app .rh-startbox{background:#27292dee;color:#fff;border:1px solid #54575b;border-radius:13px;padding:13px;text-align:center}
+#rh-app .rh-startbox p{font-size:12px;color:#c0c2c6;margin:0 0 8px}
+#rh-app .rh-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:13px}
+#rh-app .rh-table th,#rh-app .rh-table td{text-align:left;padding:10px 5px;border-bottom:1px solid var(--line)}
+#rh-app .rh-table th{color:var(--muted);font-weight:500}
+#rh-app .rh-table td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+#rh-app .rh-small{font-size:12px;margin-top:8px}
+@media(max-width:760px){#rh-app .rh-layout{grid-template-columns:130px minmax(0,1fr)}#rh-app .rh-links{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px;align-items:center}#rh-app .rh-links h2{width:100%;margin:0}#rh-app .rh-links a{margin:0}#rh-app .rh-main{padding:13px}}
+@media(max-width:480px){#rh-app .rh-layout{display:block}#rh-app .rh-nav{flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--line)}#rh-app .rh-nav button{font-size:12px;padding:7px}#rh-app .rh-main{padding:12px}}
+@media(prefers-reduced-motion:reduce){#rh-app *{transition:none!important}}
+#rh-app .rh-nav button,#rh-app .rh-action{box-shadow:0 2px 0 #101113, inset 0 1px 0 #ffffff12;transition:transform .16s ease,background .18s ease,box-shadow .16s ease,border-color .18s ease}
+#rh-app .rh-nav button:hover,#rh-app .rh-action:hover{transform:translateY(-2px);box-shadow:0 4px 0 #101113,inset 0 1px 0 #ffffff20;border-color:#55585e}
+#rh-app .rh-nav button:active,#rh-app .rh-action:active{transform:translateY(2px);box-shadow:0 0 0 #101113,inset 0 1px 3px #0004}
+#rh-app .rh-panel:not([hidden]){animation:rh-enter .28s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rh-enter{from{opacity:0;transform:translateY(7px);filter:blur(4px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+#rh-app .rh-cross-settings{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 0}
+#rh-app .rh-cross-settings input[type=range]{width:75px}
+#rh-app .rh-cross-settings[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){#rh-app .rh-panel:not([hidden]){animation:none}}
+#rh-app .rh-arena.rh-running,#rh-app .rh-arena.rh-running canvas{cursor:none}
+#rh-app .rh-arena.rh-running::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 38% 40%,#d5d8dcdb 0%,#b8bdc780 40%,#b8bdc700 80%);animation:rh-fog .75s ease-out both}
+@keyframes rh-fog{0%{opacity:1;transform:scale(1.08);filter:blur(7px)}100%{opacity:0;transform:scale(1);filter:blur(0)}}
+@media(prefers-reduced-motion:reduce){#rh-app .rh-arena.rh-running::after{animation:none;opacity:0}}
+#rh-app .rh-main{position:relative}
+#rh-app .rh-main.rh-changing::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(ellipse at 40% 30%,#9298a1aa,#52565d77 45%,#52565d00 85%);animation:rh-page-fog .6s ease-out both}
+@keyframes rh-page-fog{from{opacity:1;transform:scale(1.03);filter:blur(5px)}to{opacity:0;transform:scale(1);filter:blur(0)}}
+#rh-app .rh-catalog{display:grid;gap:8px;margin:14px 0}
+#rh-app .rh-cost-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:10px;padding:11px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text)}
+#rh-app .rh-cost-row strong{font-size:14px;font-weight:600}
+#rh-app .rh-price{font-variant-numeric:tabular-nums;color:#d3d6dc;font-size:13px}
+#rh-app .rh-qty{display:flex;align-items:center;gap:5px}
+#rh-app .rh-qty button{padding:4px 9px;border:1px solid #484b50;background:#34373b;border-radius:7px;color:var(--text)}
+#rh-app .rh-qty output{min-width:22px;text-align:center;font-variant-numeric:tabular-nums}
+#rh-app #rh-total{padding:12px;border-radius:12px;background:var(--panel);color:var(--text);font-weight:650}
+#rh-app .rh-lock-note{color:var(--muted);font-size:12px;margin-top:8px}
+@media(prefers-reduced-motion:reduce){#rh-app .rh-main.rh-changing::after{animation:none;opacity:0}}
+#rh-app .rh-panel.rh-reveal{animation:rh-reveal .8s cubic-bezier(.16,1,.3,1) both}
+@keyframes rh-reveal{0%{opacity:0;filter:blur(12px);transform:translateY(12px)}35%{opacity:.45;filter:blur(6px)}100%{opacity:1;filter:blur(0);transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){#rh-app .rh-panel.rh-reveal{animation:none}}
+#rh-app .rh-main.rh-changing::after{display:none}
+#rh-app .rh-fog-layer{position:absolute;inset:0;z-index:25;pointer-events:none;opacity:0;visibility:hidden;background:
+ radial-gradient(ellipse at 18% 25%,#62666d 0%,transparent 60%),
+ radial-gradient(ellipse at 85% 68%,#4c5056 0%,transparent 65%),#292c31}
+#rh-app .rh-fog-layer.rh-cover{visibility:visible;opacity:1;transition:opacity .28s ease-in}
+#rh-app .rh-fog-layer.rh-clear{visibility:visible;animation:rh-fog-clear 1.15s cubic-bezier(.22,.65,.25,1) both}
+#rh-app .rh-fog-layer::before{content:"";position:absolute;inset:-12%;background:
+ radial-gradient(ellipse at 35% 40%,#92969e88,transparent 48%),
+ radial-gradient(ellipse at 72% 60%,#777d8588,transparent 44%);filter:blur(14px)}
+#rh-app .rh-fog-layer.rh-clear::before{animation:rh-mist-drift 1.15s ease-out both}
+@keyframes rh-fog-clear{0%{opacity:1;visibility:visible}35%{opacity:.72}100%{opacity:0;visibility:hidden}}
+@keyframes rh-mist-drift{from{transform:scale(1.08) translateX(0);opacity:1}to{transform:scale(1.25) translateX(6%);opacity:0}}
+#rh-app .rh-panel.rh-reveal{animation:rh-fog-reveal 1.15s cubic-bezier(.18,.7,.25,1) both}
+@keyframes rh-fog-reveal{0%{opacity:0;filter:blur(16px);transform:translateY(14px)}25%{opacity:.22;filter:blur(11px)}65%{opacity:.78;filter:blur(3px)}100%{opacity:1;filter:blur(0);transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){#rh-app .rh-fog-layer{display:none}#rh-app .rh-panel.rh-reveal{animation:none}}
+</style>
+<header class="rh-top"><div class="rh-brand"><span class="rh-mark">R</span> Rust Hub</div><select id="rh-lang" aria-label="Language"><option value="ru">Русский</option><option value="en">English</option><option value="zh">中文</option></select></header>
+<div class="rh-layout">
+<nav class="rh-nav" aria-label="Navigation">
+<button data-page="home" aria-current="page" data-t="home">Главная</button>
+<button data-page="cost" data-t="cost">Raid cost</button>
+<button data-page="reaction" data-t="reaction">Reaction training</button>
+<button data-page="flick" data-t="flick">Быстрые клики</button>
+<button data-page="tracking" data-t="tracking">Tracking training</button>
+</nav>
+<main class="rh-main">
+<section class="rh-panel" id="rh-home">
+<div class="rh-hero"><div class="rh-kicker">RUST HUB</div><h1>Rust Hub</h1><p data-t="intro">Тренировки мыши, справочник построек и полезные ссылки в одном месте.</p></div>
+<div class="rh-cards">
+<div class="rh-card"><h3 data-t="reaction">Reaction training</h3><p data-t="reactionDesc">Нажимай на появляющиеся сферы и измеряй время реакции.</p><div class="rh-row"><button class="rh-action" data-go="reaction" data-t="open">Открыть</button></div></div>
+<div class="rh-card"><h3 data-t="tracking">Tracking training</h3><p data-t="trackDesc">Веди курсор за движущимися овальными целями.</p><div class="rh-row"><button class="rh-action" data-go="tracking" data-t="open">Открыть</button></div></div>
+<div class="rh-card"><h3 data-t="flick">Быстрые клики</h3><p data-t="flickDesc">Набери больше попаданий по появляющимся шарикам за минуту.</p><div class="rh-row"><button class="rh-action" data-go="flick" data-t="open">Открыть</button></div></div>
+<div class="rh-card"><h3 data-t="cost">Raid cost</h3><p data-t="costDesc">Справочные цены построек и суммарная стоимость рейда.</p><div class="rh-row"><button class="rh-action" data-go="cost" data-t="open">Открыть</button></div></div>
+</div></section>
+<section class="rh-panel" id="rh-cost" hidden>
+<h1 data-t="cost">Raid cost</h1><p class="rh-small" data-t="costNote">Ориентировочные значения для стандартной игры.</p>
+<div class="rh-row"><select id="rh-category" aria-label="Категория"><option value="all" data-t="all">Все постройки</option><option value="doors" data-t="doors">Двери</option><option value="walls" data-t="walls">Стены</option><option value="blocks" data-t="blocks">Блоки</option></select></div>
+<div class="rh-catalog" id="rh-catalog"></div>
+<p class="rh-small"><a href="https://rust.wiki/building/best-value" target="_blank" rel="noopener" style="color:inherit">Rust Wiki ↗</a></p>
+<p id="rh-total" aria-live="polite"></p>
+<button class="rh-action" id="rh-clear" data-t="clear">Очистить расчёт</button>
+</section>
+<section class="rh-panel" id="rh-train" hidden>
+<h2 id="rh-mode-title">Tracking training</h2>
+<div class="rh-row"><label class="rh-field"><span data-t="sens">Сенса</span><input id="rh-sens" type="number" min=".01" max="5" step=".01" value=".5" style="width:72px"></label>
+<label class="rh-field"><span data-t="speed">Скорость</span><select id="rh-speed"><option value=".65" data-t="slow">Медленно</option><option value="2.2" selected data-t="normal">Средне</option><option value="4.5" data-t="fast">Быстро</option></select></label></div>
+<div class="rh-arena" id="rh-arena">
+<canvas id="rh-canvas" aria-label="3D training arena"></canvas>
+<div class="rh-hud"><span id="rh-time">60.0 s</span><span id="rh-score">0%</span></div>
+<div class="rh-overlay" id="rh-overlay"><div class="rh-startbox"><p data-t="capture">ПКМ по арене — захват мыши</p><button class="rh-action rh-primary" id="rh-start" data-t="start">Старт</button><p class="rh-lock-note" id="rh-lock-note" hidden></p><button class="rh-action" id="rh-fallback" hidden data-t="fallbackStart">Без захвата</button></div></div>
+</div>
+<div class="rh-row"><label class="rh-field"><input type="checkbox" id="rh-blur"><span data-t="blur">Motion blur</span></label><label class="rh-field"><input type="checkbox" id="rh-rod" checked><span data-t="rod">Серая палка</span></label><button class="rh-action" id="rh-stop" data-t="stop">Стоп</button></div>
+<div class="rh-cross-settings" id="rh-cross-settings" hidden>
+<label class="rh-field">Crosshair <select id="rh-cross-style"><option value="cross">Cross</option><option value="dot">Dot</option><option value="ring">Circle</option></select></label>
+<label class="rh-field">Size <input id="rh-cross-size" type="range" min="3" max="18" value="7"></label>
+<label class="rh-field">Gap <input id="rh-cross-gap" type="range" min="0" max="10" value="3"></label>
+<label class="rh-field">Color <input id="rh-cross-color" type="color" value="#f5f5f5"></label>
+</div>
+<div class="rh-row"><label class="rh-field"><span data-t="targetColor">Цвет целей</span><input id="rh-target-color" type="color" value="#989da4"></label></div>
+<p class="rh-small" id="rh-help" data-t="help">WASD — движение, Esc — выход. В режиме реакции нажимай ЛКМ по сферам.</p>
+<p class="rh-small" id="rh-status" role="status"></p>
+</section>
+<div class="rh-fog-layer" aria-hidden="true"></div>
+</main>
+<aside class="rh-links"><h2 data-t="links">Полезные ссылки</h2>
+<a href="https://rustmaps.com/" target="_blank" rel="noopener">RustMaps ↗</a>
+<a href="https://twitch.facepunch.com/" target="_blank" rel="noopener">Twitch Drops ↗</a>
+<a href="https://www.twitch.tv/drops/inventory" target="_blank" rel="noopener">Drops Inventory ↗</a>
+<a href="https://wiki.facepunch.com/rust/" target="_blank" rel="noopener">Rust Wiki ↗</a>
+</aside>
+</div>
+<script>
+(()=>{
+const root=document.getElementById('rh-app'), $=id=>root.querySelector('#rh-'+id);
+const words={
+ru:{home:'Главная',cost:'Стоимость рейда',reaction:'Тренировка реакции',tracking:'Трекинг',intro:'Тренировки мыши, справочник построек и полезные ссылки в одном месте.',reactionDesc:'Нажимай на появляющиеся сферы и измеряй время реакции.',trackDesc:'Веди курсор за движущимися овальными целями.',costDesc:'Справочные цены построек и суммарная стоимость рейда.',open:'Открыть',costNote:'Ориентировочные значения для стандартной игры.',piece:'Постройка',sulfur:'Сера',wood:'Деревянная дверь',metal:'Металлическая дверь',stone:'Каменная стена',quantity:'Количество',sens:'Сенса',speed:'Скорость',slow:'Медленно',normal:'Средне',fast:'Быстро',capture:'ПКМ по арене — захват мыши',start:'Старт',blur:'Motion blur',rod:'Серая палка',stop:'Стоп',help:'WASD — движение, Esc — выход. В режиме реакции нажимай ЛКМ по сферам.',links:'Полезные ссылки',total:'Итого',hits:'Попадания',track:'На цели',fallback:'Захват недоступен. Двигай курсор по арене.'},
+en:{home:'Home',cost:'Raid cost',reaction:'Reaction training',tracking:'Tracking training',intro:'Mouse practice, building costs and useful links in one place.',reactionDesc:'Click appearing spheres and measure your reaction time.',trackDesc:'Follow moving oval targets with your cursor.',costDesc:'Reference building costs and total raid costs.',open:'Open',costNote:'Approximate values for the standard game.',piece:'Building',sulfur:'Sulfur',wood:'Wooden door',metal:'Sheet metal door',stone:'Stone wall',quantity:'Quantity',sens:'Sensitivity',speed:'Speed',slow:'Slow',normal:'Medium',fast:'Fast',capture:'Right-click arena to capture mouse',start:'Start',blur:'Motion blur',rod:'Gray rod',stop:'Stop',help:'WASD to move, Esc to exit. Click spheres in reaction mode.',links:'Useful links',total:'Total',hits:'Hits',track:'On target',fallback:'Mouse capture unavailable. Move the cursor over the arena.'},
+zh:{home:'主页',cost:'突袭成本',reaction:'反应训练',tracking:'跟踪训练',intro:'鼠标训练、建筑成本和实用链接。',reactionDesc:'点击出现的球体，测量反应时间。',trackDesc:'用鼠标跟随移动的椭圆目标。',costDesc:'查看建筑和突袭总成本。',open:'打开',costNote:'标准游戏的估算值。',piece:'建筑',sulfur:'硫磺',wood:'木门',metal:'金属门',stone:'石墙',quantity:'数量',sens:'灵敏度',speed:'速度',slow:'慢',normal:'中',fast:'快',capture:'右键点击训练区捕获鼠标',start:'开始',blur:'动态模糊',rod:'灰色杆',stop:'停止',help:'WASD 移动，Esc 退出。反应训练中点击球体。',links:'实用链接',total:'合计',hits:'命中',track:'目标时间',fallback:'无法捕获鼠标。请在训练区移动光标。'}
+};
+let lang='ru',page='home',running=false,locked=false,last=0,elapsed=0,on=0,hits=0,shotAt=0,reactionSum=0,pending=false,held=false,lastSplash=0;
+words.ru.targetColor='Цвет целей';words.en.targetColor='Target color';words.zh.targetColor='目标颜色';
+Object.assign(words.ru,{flick:'Быстрые клики',flickDesc:'Набери больше попаданий по появляющимся шарикам за минуту.'});
+Object.assign(words.en,{flick:'Rapid clicks',flickDesc:'Hit as many appearing spheres as you can in one minute.'});
+Object.assign(words.zh,{flick:'快速点击',flickDesc:'在一分钟内点击尽可能多的球体。'});
+Object.assign(words.ru,{all:'Все постройки',doors:'Двери',walls:'Стены',blocks:'Блоки',clear:'Очистить расчёт',fallbackStart:'Без захвата',lockDenied:'Браузер не разрешил захват мыши. В отдельной вкладке сайта захват может быть доступен.'});
+Object.assign(words.en,{all:'All pieces',doors:'Doors',walls:'Walls',blocks:'Blocks',clear:'Clear calculation',fallbackStart:'Continue without capture',lockDenied:'Mouse capture was blocked. It may work in a standalone browser tab.'});
+Object.assign(words.zh,{all:'全部建筑',doors:'门',walls:'墙',blocks:'建筑块',clear:'清空计算',fallbackStart:'不捕获鼠标',lockDenied:'浏览器阻止了鼠标捕获。独立标签页可能支持捕获。'});
+let yaw=0,pitch=0,cam={x:0,z:0},targets=[],particles=[],keys=new Set(),pointer=null,previous=[],W=1,H=1,dpr=1;
+const canvas=$('canvas'),ctx=canvas.getContext('2d'),arena=$('arena');
+const tr=k=>words[lang][k]||k;
+const catalog=[
+ ['doors','Деревянная дверь','Wooden door','木门',400],
+ ['doors','Двойная деревянная дверь','Wood double door','双开木门',400],
+ ['doors','Металлическая дверь','Sheet metal door','金属门',1575],
+ ['doors','Двойная металлическая дверь','Sheet metal double door','双开金属门',1575],
+ ['doors','Гаражная дверь','Garage door','车库门',3750],
+ ['doors','Бронированная дверь','Armored door','装甲门',6250],
+ ['doors','Двойная бронированная дверь','Armored double door','双开装甲门',6250],
+ ['doors','Высокие внешние каменные ворота','High external stone gate','高外石门',4325],
+ ['doors','Высокие внешние деревянные ворота','High external wooden gate','高外木门',2100],
+ ['doors','Люк с лестницей','Ladder hatch','梯子舱口',1575],
+ ['doors','Треугольный люк','Triangle ladder hatch','三角舱口',1575],
+ ['doors','Бронированный люк','Armored ladder hatch','装甲舱口',6250],
+ ['doors','Бронированный треугольный люк','Armored triangle hatch','装甲三角舱口',6250],
+ ['walls','Стена из веток','Twig wall','树枝墙',25],
+ ['walls','Деревянная стена','Wood wall','木墙',1175],
+ ['walls','Каменная стена','Stone wall','石墙',4400],
+ ['walls','Металлическая стена','Metal wall','金属墙',8800],
+ ['walls','Бронированная стена','Armored wall','装甲墙',17600],
+ ['walls','Высокая внешняя каменная стена','High external stone wall','高外石墙',4325],
+ ['walls','Высокая внешняя деревянная стена','High external wooden wall','高外木墙',2100],
+ ['blocks','Фундамент из веток','Twig foundation','树枝地基',25],
+ ['blocks','Деревянный фундамент','Wood foundation','木地基',1175],
+ ['blocks','Каменный фундамент','Stone foundation','石地基',4400],
+ ['blocks','Металлический фундамент','Metal foundation','金属地基',8800],
+ ['blocks','Бронированный фундамент','Armored foundation','装甲地基',17600]
+];
+let quantities=Array(catalog.length).fill(0);
+const number=n=>n.toLocaleString(lang==='zh'?'zh-CN':lang);
+function total(){let n=catalog.reduce((sum,item,i)=>sum+item[4]*quantities[i],0);$('total').textContent=tr('total')+' · '+number(n)+' '+tr('sulfur')}
+function renderCatalog(){
+ let host=$('catalog'),category=$('category').value;host.replaceChildren();
+ catalog.forEach((item,i)=>{
+  if(category!=='all'&&item[0]!==category)return;
+  let row=document.createElement('div');row.className='rh-cost-row';
+  let label=document.createElement('strong');label.textContent=item[lang==='ru'?1:lang==='en'?2:3];
+  let price=document.createElement('span');price.className='rh-price';price.textContent=number(item[4])+' '+tr('sulfur');
+  let controls=document.createElement('div');controls.className='rh-qty';
+  let minus=document.createElement('button'),count=document.createElement('output'),plus=document.createElement('button');
+  minus.textContent='−';plus.textContent='+';count.textContent=quantities[i];
+  minus.setAttribute('aria-label','− '+label.textContent);plus.setAttribute('aria-label','+ '+label.textContent);
+  minus.onclick=()=>{quantities[i]=Math.max(0,quantities[i]-1);count.textContent=quantities[i];total()};
+  plus.onclick=()=>{quantities[i]=Math.min(1000,quantities[i]+1);count.textContent=quantities[i];total()};
+  controls.append(minus,count,plus);row.append(label,price,controls);host.append(row)
+ });total()
+}
+function translate(){root.querySelectorAll('[data-t]').forEach(el=>el.textContent=tr(el.dataset.t));$('mode-title').textContent=tr(page);renderCatalog()}
+function stop(){running=false;pending=false;held=false;arena.classList.remove('rh-running');keys.clear();if(document.pointerLockElement===canvas)document.exitPointerLock();$('overlay').hidden=false;last=0;pointer=null}
+let navigationId=0;
+const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+async function go(p){
+ let id=++navigationId,fog=root.querySelector('.rh-fog-layer');
+ if(p===page){fog.classList.remove('rh-cover','rh-clear');return}
+ let reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ stop();
+ if(!reduced){
+  fog.classList.remove('rh-clear','rh-cover');void fog.offsetWidth;
+  fog.classList.add('rh-cover');
+  await delay(310);
+  if(id!==navigationId)return
+ }
+ page=p;let training=['reaction','tracking','flick'].includes(p);
+ root.querySelectorAll('.rh-panel').forEach(e=>{e.hidden=true;e.classList.remove('rh-reveal')});
+ $('home').hidden=p!=='home';$('cost').hidden=p!=='cost';$('train').hidden=!training;$('cross-settings').hidden=!training;
+ let panel=training?$('train'):$(p);void panel.offsetWidth;panel.classList.add('rh-reveal');
+ root.querySelectorAll('[data-page]').forEach(e=>{if(e.dataset.page===p)e.setAttribute('aria-current','page');else e.removeAttribute('aria-current')});
+ if(training){reset();resize();draw()}translate();
+ if(!reduced){
+  fog.classList.remove('rh-cover');fog.classList.add('rh-clear');
+  await delay(1200);if(id===navigationId)fog.classList.remove('rh-clear')
+ }else fog.classList.remove('rh-cover','rh-clear')
+}
+root.querySelectorAll('[data-page],[data-go]').forEach(e=>e.onclick=()=>go(e.dataset.page||e.dataset.go));
+$('lang').onchange=()=>{lang=$('lang').value;translate()};
+$('category').onchange=renderCatalog;$('clear').onclick=()=>{quantities.fill(0);renderCatalog()};
+function resize(){let r=arena.getBoundingClientRect();if(!r.width||!r.height)return;W=r.width;H=r.height;dpr=Math.min(devicePixelRatio||1,1.5);canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}
+new ResizeObserver(()=>{resize();if(!running)draw()}).observe(arena);
+function spawn(){
+ let x=(Math.random()-.5)*9,z=-5-Math.random()*7,y=1.1+Math.random()*1.5;
+ if(page==='reaction'||page==='flick'){
+  let found=false;
+  for(let attempt=0;attempt<50;attempt++){
+   let angle=(Math.random()-.5)*1.25,depth=3.5+Math.random()*4.5,side=Math.tan(angle)*depth;
+   let nx=cam.x+Math.sin(yaw)*depth+Math.cos(yaw)*side,nz=cam.z-Math.cos(yaw)*depth+Math.sin(yaw)*side;
+   let apart=targets.every(b=>Math.hypot(nx-b.x,nz-b.z)>1.6);
+   if(Math.abs(nx)<7.6&&nz>-12.6&&nz<4.6&&apart){x=nx;z=nz;y=.85+Math.random()*3.05;found=true;break}
+  }
+  if(!found){
+   let dx=Math.sin(yaw),dz=-Math.cos(yaw),d=3;
+   if(dx>0)d=Math.min(d,(7.8-cam.x)/dx);else if(dx<0)d=Math.min(d,(-7.8-cam.x)/dx);
+   if(dz>0)d=Math.min(d,(4.8-cam.z)/dz);else if(dz<0)d=Math.min(d,(-12.8-cam.z)/dz);
+   x=cam.x+dx*Math.max(.05,d);z=cam.z+dz*Math.max(.05,d);y=1.55;
+  }
+ }
+ return {x,y,z,phase:Math.random()*6.28,rate:.55+Math.random()*1.1,r:.22+Math.random()*.10}
+}
+function movingX(b){let t=elapsed*b.rate*Number($('speed').value);return b.x+Math.sin(t+b.phase)*1.05+.24*Math.sin(t*1.73+b.phase)}
+function movingY(b){return b.y+.13*Math.sin(elapsed*b.rate*.8+b.phase)}
+function reset(){elapsed=on=hits=reactionSum=0;yaw=pitch=0;cam={x:0,z:0};targets=[];let n=page==='reaction'?1:page==='flick'?4:6;for(let i=0;i<n;i++)targets.push(spawn());particles=[];previous=[];shotAt=0;$('status').textContent='';$('time').textContent='60.0 s';$('score').textContent='0%';$('overlay').hidden=false}
+function activate(){
+ pending=false;running=true;held=false;lastSplash=0;
+ arena.classList.remove('rh-running');void arena.offsetWidth;arena.classList.add('rh-running');
+ last=0;shotAt=performance.now();$('overlay').hidden=true;$('status').textContent='';
+ $('lock-note').hidden=true;$('fallback').hidden=true;resize()
+}
+function denied(){
+ if(!pending)return;pending=false;
+ $('lock-note').textContent=tr('lockDenied');$('lock-note').hidden=false;$('fallback').hidden=false
+}
+function begin(){
+ if(!['reaction','tracking','flick'].includes(page)||running||pending)return;
+ if(elapsed>=60)reset();pending=true;
+ try{if(!canvas.requestPointerLock){denied();return}
+  let p=canvas.requestPointerLock();if(p&&p.catch)p.catch(denied);
+  setTimeout(()=>{if(pending&&document.pointerLockElement!==canvas)denied()},1500)
+ }catch{denied()}
+}
+$('start').onclick=begin;$('fallback').onclick=()=>{if(elapsed>=60)reset();activate()};$('stop').onclick=stop;
+arena.addEventListener('contextmenu',e=>{e.preventDefault();if(!running)begin()});
+document.addEventListener('pointerlockchange',()=>{locked=document.pointerLockElement===canvas;if(locked&&pending)activate();else if(!locked&&running)stop()});
+document.addEventListener('pointerlockerror',denied);
+document.addEventListener('pointerup',e=>{if(e.button===0)held=false});
+document.addEventListener('pointercancel',()=>held=false);
+document.addEventListener('mousemove',e=>{
+ if(!running||(!locked&&e.target!==canvas))return;
+ let s=Math.max(.01,Math.min(5,Number($('sens').value)||.5))*.004;
+ yaw+=(e.movementX||0)*s;pitch=Math.max(-1.25,Math.min(1.25,pitch-(e.movementY||0)*s));
+});
+document.addEventListener('keydown',e=>{if(!running||['INPUT','SELECT'].includes(e.target.tagName))return;let k=e.key.toLowerCase();if('wasd'.includes(k)&&k.length===1){keys.add(k);e.preventDefault()}if(k==='escape')stop()});
+document.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
+window.addEventListener('blur',()=>{if(running)stop()});
+function view(x,y,z){
+ x-=cam.x;z-=cam.z;y-=1.55;
+ let sy=Math.sin(yaw),cy=Math.cos(yaw),sp=Math.sin(pitch),cp=Math.cos(pitch);
+ let right=cy*x+sy*z,forward=sy*x-cy*z,up=cp*y-sp*forward,depth=sp*y+cp*forward;
+ return [right,up,depth]
+}
+function screen([right,up,depth]){
+ let f=H*.5/Math.tan(Math.PI/4);
+ return {x:W/2+right*f/depth,y:H/2-up*f/depth,d:depth,s:f/depth}
+}
+function project(x,y,z){let v=view(x,y,z);return v[2]<.22?null:screen(v)}
+function line(a,b,color){
+ let u=view(...a),v=view(...b),near=.22;
+ if(u[2]<near&&v[2]<near)return;
+ if(u[2]<near||v[2]<near){
+  let t=(near-u[2])/(v[2]-u[2]),m=u.map((n,i)=>n+t*(v[i]-n));
+  if(u[2]<near)u=m;else v=m;
+ }
+ let p=screen(u),q=screen(v);ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle=color;ctx.stroke()
+}
+function room(){
+ ctx.fillStyle='#53565a';ctx.fillRect(0,0,W,H);
+ ctx.lineWidth=1;
+ let grid='#292c30',edge='#202226';
+ for(let x=-8;x<=8;x++){
+  line([x,0,-13],[x,0,5],grid);line([x,5,-13],[x,5,5],grid);
+  line([x,0,-13],[x,5,-13],grid);line([x,0,5],[x,5,5],grid)
+ }
+ for(let z=-13;z<=5;z++){
+  line([-8,0,z],[8,0,z],grid);line([-8,5,z],[8,5,z],grid);
+  line([-8,0,z],[-8,5,z],grid);line([8,0,z],[8,5,z],grid)
+ }
+ for(let y=0;y<=5;y++){
+  line([-8,y,-13],[8,y,-13],grid);line([-8,y,5],[8,y,5],grid);
+  line([-8,y,-13],[-8,y,5],grid);line([8,y,-13],[8,y,5],grid)
+ }
+ ctx.lineWidth=1.5;
+ for(let x of [-8,8])for(let z of [-13,5])line([x,0,z],[x,5,z],edge);
+ for(let y of [0,5]){for(let z of [-13,5])line([-8,y,z],[8,y,z],edge);for(let x of [-8,8])line([x,y,-13],[x,y,5],edge)}
+}
+function sphere(p,r,oval){
+ let rx=r*p.s,ry=rx*(oval?1.55:1);if(rx<1)return;
+ ctx.save();ctx.translate(p.x,p.y);ctx.scale(oval ? .68 : 1,ry/rx);
+ ctx.fillStyle=$('target-color').value;ctx.beginPath();ctx.arc(0,0,rx,0,Math.PI*2);ctx.fill();ctx.restore()
+}
+function rod(){
+ let ax=W*.83,ay=H*1.05,bx=W*.59,by=H*.62,dx=bx-ax,dy=by-ay,L=Math.hypot(dx,dy),nx=-dy/L,ny=dx/L;
+ function point(t,k){let r=W*(.023*(1-t)+.008*t);return [ax+dx*t+nx*r*k,ay+dy*t+ny*r*k]}
+ for(let i=0;i<22;i++){let k=-1+i/11,l=k+1/11,c=Math.round(65+105*Math.sqrt(Math.max(0,1-k*k)));ctx.beginPath();ctx.moveTo(...point(0,k));ctx.lineTo(...point(1,k));ctx.lineTo(...point(1,l));ctx.lineTo(...point(0,l));ctx.closePath();ctx.fillStyle='rgb('+c+','+(c+3)+','+(c+7)+')';ctx.fill()}
+ let tip=point(1,0);ctx.save();ctx.translate(...tip);ctx.rotate(Math.atan2(dy,dx));ctx.beginPath();ctx.ellipse(0,0,W*.003,W*.008,0,0,Math.PI*2);ctx.fillStyle='#a1a5ab';ctx.fill();ctx.restore()
+}
+function splash(x,y){for(let i=0;i<14;i++){let a=Math.random()*Math.PI*2,v=30+Math.random()*95;particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:.32+Math.random()*.16,r:1.5+Math.random()*3})}}
+function draw(){
+ ctx.clearRect(0,0,W,H);room();let projected=[];
+ targets.forEach((b,i)=>{let x=page==='tracking'?movingX(b):b.x,y=page==='tracking'?movingY(b):b.y,p=project(x,y,b.z);if(p)projected.push({...p,r:b.r,i})});
+ projected.sort((a,b)=>b.d-a.d);
+ if($('blur').checked){for(let p of previous){ctx.globalAlpha=.10;sphere(p,p.r,page==='tracking')}ctx.globalAlpha=1}
+ projected.forEach(p=>sphere(p,p.r,page==='tracking'));previous=projected;
+ for(let p of particles){ctx.globalAlpha=Math.max(0,Math.min(1,p.life*3));ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;
+ if($('rod').checked)rod();
+ let x=W/2,y=H/2,size=Number($('cross-size').value),gap=Number($('cross-gap').value),style=$('cross-style').value;
+ ctx.strokeStyle=$('cross-color').value;ctx.fillStyle=ctx.strokeStyle;ctx.lineWidth=1.6;ctx.shadowColor='#0009';ctx.shadowBlur=2;
+ ctx.beginPath();
+ if(style==='dot'){ctx.arc(x,y,Math.max(1,size/3),0,Math.PI*2);ctx.fill()}
+ else if(style==='ring'){ctx.arc(x,y,size,0,Math.PI*2);ctx.stroke()}
+ else{ctx.moveTo(x-gap-size,y);ctx.lineTo(x-gap,y);ctx.moveTo(x+gap,y);ctx.lineTo(x+gap+size,y);ctx.moveTo(x,y-gap-size);ctx.lineTo(x,y-gap);ctx.moveTo(x,y+gap);ctx.lineTo(x,y+gap+size);ctx.stroke()}
+ ctx.shadowBlur=0
+}
+canvas.addEventListener('pointerdown',e=>{
+ if(e.button!==0||!running)return;
+ let x=W/2,y=H/2;
+ if(page==='tracking'){
+  held=true;
+  return;
+ }
+ for(let i=0;i<targets.length;i++){
+  let b=targets[i],p=project(b.x,b.y,b.z);
+  let hit=p&&Math.hypot(x-p.x,y-p.y)<=b.r*p.s;
+  if(hit){
+   hits++;reactionSum+=performance.now()-shotAt;splash(p.x,p.y);
+   targets[i]=spawn();shotAt=performance.now();break
+  }
+ }
+});
+function frame(t){
+ if(running){let dt=last?Math.min(.05,(t-last)/1000):0;last=t;elapsed+=dt;
+ let f=(keys.has('w')?1:0)-(keys.has('s')?1:0),r=(keys.has('d')?1:0)-(keys.has('a')?1:0),v=dt*2.5/Math.max(1,Math.hypot(f,r));
+ if(page==='reaction'){cam.x=Math.max(-7.5,Math.min(7.5,cam.x+v*((keys.has('d')?1:0)-(keys.has('a')?1:0))));}
+ else{cam.x=Math.max(-7.5,Math.min(7.5,cam.x+v*(f*Math.sin(yaw)+r*Math.cos(yaw))));
+ cam.z=Math.max(-12.5,Math.min(4.5,cam.z+v*(-f*Math.cos(yaw)+r*Math.sin(yaw))));}
+ if(page==='reaction'||page==='flick'){
+  for(let i=0;i<targets.length;i++){
+   let b=targets[i],dx=b.x-cam.x,dz=b.z-cam.z,dist=Math.hypot(dx,dz);
+   let limit=page==='flick' ? .70 : .22;
+   if(dist<.3||dx*Math.sin(yaw)-dz*Math.cos(yaw)<dist*limit)targets[i]=spawn()
+  }
+ }
+ if(page==='tracking'&&held){let x=W/2,y=H/2;
+ for(let b of targets){let p=project(movingX(b),movingY(b),b.z);if(p&&Math.pow((x-p.x)/(b.r*p.s*.68),2)+Math.pow((y-p.y)/(b.r*p.s*1.55),2)<=1){
+  on+=dt;if(elapsed-lastSplash>.10){splash(p.x,p.y);lastSplash=elapsed}break
+ }}}
+ particles.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt});particles=particles.filter(p=>p.life>0);
+ $('time').textContent=Math.max(0,60-elapsed).toFixed(1)+' s';
+ $('score').textContent=page==='tracking'?tr('track')+' '+(100*on/elapsed).toFixed(1)+'%':tr('hits')+' '+hits+(hits&&page==='reaction'?' · '+Math.round(reactionSum/hits)+' ms':'');
+ if(elapsed>=60){stop();$('status').textContent=$('score').textContent}
+ draw()
+ }
+ requestAnimationFrame(frame)
+}
+translate();reset();requestAnimationFrame(frame);
+})();
+</script>
+</div>
+</body></html>
